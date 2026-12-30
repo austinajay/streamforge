@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      mvc:
+        routes:
+          - id: ingestion-route
+            uri: ${INGESTION_SERVICE_URL:http://localhost:8081}
+            predicates:
+              - Path=/api/v1/events/**
+          - id: search-route
+            uri: ${SEARCH_SERVICE_URL:http://localhost:8083}
+            predicates:
+              - Path=/api/v1/search/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
